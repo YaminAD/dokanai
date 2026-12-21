@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Ronger Haat shop logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E37750"/>
+      <stop offset="1" stop-color="#B94422"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="64" fill="url(#bg)"/>
+  <circle cx="204" cy="54" r="52" fill="#EAA83F" opacity=".55"/>
+  <circle cx="34" cy="212" r="62" fill="#7A2F1B" opacity=".28"/>
+
+  <!-- awning -->
+  <path d="M52 98 Q128 34 204 98 Z" fill="#FFF7EA"/>
+  <path d="M128 67 L128 98" stroke="#F1B48C" stroke-width="6" stroke-linecap="round"/>
+  <path d="M92 79 Q110 66 128 82 Q146 66 164 79" fill="none" stroke="#F1B48C" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- scalloped awning edge -->
+  <g fill="#FFF7EA">
+    <path d="M44 96 H212 V108 Q201 124 184 112 Q173 126 156 112 Q145 126 128 112 Q111 126 100 112 Q83 126 72 112 Q55 124 44 108 Z"/>
+  </g>
+  <g fill="#EAA83F">
+    <path d="M72 100 H100 V112 Q83 126 72 112 Z" opacity=".9"/>
+    <path d="M128 100 H156 V112 Q145 126 128 112 Z" opacity=".9"/>
+  </g>
+
+  <!-- shop front -->
+  <rect x="62" y="124" width="132" height="94" rx="14" fill="#FFF7EA"/>
+  <rect x="82" y="144" width="42" height="46" rx="10" fill="#256F4B"/>
+  <path d="M103 190 V160" stroke="#DCEFE3" stroke-width="5" stroke-linecap="round"/>
+  <path d="M103 172 C90 164 88 156 89 150 C98 151 104 158 103 172 Z" fill="#8AC7A2"/>
+  <path d="M104 178 C116 170 119 162 118 156 C109 157 103 164 104 178 Z" fill="#F3C66B"/>
+
+  <rect x="140" y="146" width="36" height="72" rx="8" fill="#D4582F"/>
+  <circle cx="149" cy="184" r="4" fill="#FFF7EA"/>
+  <rect x="140" y="202" width="36" height="6" rx="3" fill="#F1B48C" opacity=".65"/>
+
+  <!-- ground line -->
+  <rect x="48" y="218" width="160" height="10" rx="5" fill="#FFF7EA" opacity=".55"/>
+</svg>

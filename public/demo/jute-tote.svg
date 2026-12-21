@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Handwoven jute tote bag">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF7EA"/>
+      <stop offset="1" stop-color="#F1DDC3"/>
+    </linearGradient>
+    <linearGradient id="bagBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D9A55B"/>
+      <stop offset="1" stop-color="#B77A37"/>
+    </linearGradient>
+    <pattern id="weave" width="26" height="26" patternUnits="userSpaceOnUse">
+      <rect width="26" height="26" fill="#C58B47"/>
+      <rect y="4" width="26" height="7" rx="3" fill="#D9A55B"/>
+      <rect y="15" width="26" height="7" rx="3" fill="#B77A37"/>
+      <rect x="4" y="0" width="7" height="26" rx="3" fill="#A86A2B" opacity=".5"/>
+      <rect x="15" y="0" width="7" height="26" rx="3" fill="#E8C38A" opacity=".42"/>
+    </pattern>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#5B3A1E" flood-opacity=".28"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="648" cy="152" r="148" fill="#F3C66B" opacity=".5"/>
+  <circle cx="134" cy="664" r="190" fill="#EF9F7F" opacity=".28"/>
+  <circle cx="696" cy="610" r="76" fill="#256F4B" opacity=".12"/>
+
+  <!-- dried leaf on the ground -->
+  <path d="M604 672 C636 632 688 630 720 650 C690 684 636 694 604 672 Z" fill="#B77A37" opacity=".45"/>
+  <path d="M612 670 C648 660 680 654 708 652" fill="none" stroke="#8F5A2A" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+
+  <ellipse cx="400" cy="682" rx="236" ry="34" fill="#5B3A1E" opacity=".32" filter="url(#blur)"/>
+
+  <!-- handles -->
+  <path d="M286 292 C282 128 518 128 514 292" fill="none" stroke="#8F5A2A" stroke-width="30" stroke-linecap="round"/>
+  <path d="M286 292 C282 128 518 128 514 292" fill="none" stroke="#C58B47" stroke-width="16" stroke-linecap="round" stroke-dasharray="2 20"/>
+  <path d="M330 290 C330 190 470 190 470 290" fill="none" stroke="#9A6128" stroke-width="18" stroke-linecap="round" opacity=".8"/>
+
+  <!-- bag body -->
+  <g filter="url(#soft)">
+    <path d="M238 276 H562 L590 662 Q592 692 560 692 H240 Q208 692 210 662 Z" fill="url(#weave)" stroke="#9A6128" stroke-width="9" stroke-linejoin="round"/>
+    <!-- side shading -->
+    <path d="M238 276 L210 662 Q208 692 240 692 H276 L264 276 Z" fill="#6F441C" opacity=".16"/>
+    <path d="M562 276 L590 662 Q592 692 560 692 H528 L538 276 Z" fill="#FFF1D6" opacity=".14"/>
+    <!-- top hem -->
+    <path d="M234 286 H566" stroke="#7A4A1F" stroke-width="20" stroke-linecap="round"/>
+    <path d="M238 286 H562" stroke="#E8C38A" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 16" opacity=".8"/>
+    <!-- stitches down the sides -->
+    <path d="M262 326 L278 662" stroke="#7A4A1F" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 14" opacity=".55"/>
+    <path d="M538 326 L522 662" stroke="#7A4A1F" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 14" opacity=".55"/>
+  </g>
+
+  <!-- label patch with a leaf mark -->
+  <rect x="322" y="418" width="156" height="116" rx="20" fill="#FFF7EA" stroke="#9A6128" stroke-width="4"/>
+  <path d="M352 490 C352 456 386 442 430 446 C430 482 398 500 352 490 Z" fill="#256F4B"/>
+  <path d="M452 462 C430 470 410 482 388 496" fill="none" stroke="#FFF7EA" stroke-width="5" stroke-linecap="round"/>
+  <path d="M400 508 C402 520 392 530 382 534" fill="none" stroke="#256F4B" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="448" cy="502" r="7" fill="#D4582F"/>
+  <circle cx="428" cy="512" r="5" fill="#EAA83F"/>
+
+  <!-- bottom seam -->
+  <path d="M224 652 Q400 674 576 652" fill="none" stroke="#6F441C" stroke-width="7" stroke-linecap="round" opacity=".42"/>
+</svg>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Handmade ceramic tea cup set">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF8EC"/>
+      <stop offset="1" stop-color="#F4DFC5"/>
+    </linearGradient>
+    <linearGradient id="clay" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E07C53"/>
+      <stop offset=".6" stop-color="#C65B36"/>
+      <stop offset="1" stop-color="#9E4126"/>
+    </linearGradient>
+    <linearGradient id="creamClay" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFDF8"/>
+      <stop offset="1" stop-color="#EAD9C2"/>
+    </linearGradient>
+    <linearGradient id="tray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C58B47"/>
+      <stop offset="1" stop-color="#8F5A2A"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#4A2D18" flood-opacity=".26"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="652" cy="140" r="128" fill="#EAA83F" opacity=".42"/>
+  <circle cx="126" cy="252" r="86" fill="#256F4B" opacity=".14"/>
+  <circle cx="700" cy="560" r="110" fill="#D4582F" opacity=".12"/>
+
+  <!-- soft window light band -->
+  <path d="M-20 560 L280 40 L390 40 L90 560 Z" fill="#FFFFFF" opacity=".18"/>
+
+  <!-- table shadow and tray -->
+  <ellipse cx="400" cy="676" rx="312" ry="34" fill="#4A2D18" opacity=".3" filter="url(#blur)"/>
+  <g filter="url(#soft)">
+    <rect x="92" y="552" width="616" height="96" rx="42" fill="url(#tray)" stroke="#7A4A1F" stroke-width="8"/>
+    <rect x="118" y="566" width="564" height="20" rx="10" fill="#E8C38A" opacity=".36"/>
+    <path d="M150 624 H650" stroke="#7A4A1F" stroke-width="5" stroke-linecap="round" opacity=".38"/>
+  </g>
+
+  <!-- steam -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity=".65">
+    <path d="M378 218 C354 192 398 174 378 146"/>
+    <path d="M424 222 C400 196 444 178 424 150"/>
+    <path d="M464 236 C446 216 478 202 466 180"/>
+  </g>
+
+  <!-- teapot -->
+  <g filter="url(#soft)">
+    <!-- handle -->
+    <path d="M520 376 C620 344 644 456 540 470" fill="none" stroke="#A94B2D" stroke-width="28" stroke-linecap="round"/>
+    <path d="M526 380 C606 358 620 444 538 460" fill="none" stroke="#E07C53" stroke-width="10" stroke-linecap="round" opacity=".6"/>
+    <!-- spout -->
+    <path d="M298 392 C238 390 218 358 208 316 L240 308 C252 346 272 358 304 356 Z" fill="url(#clay)" stroke="#9E4126" stroke-width="6" stroke-linejoin="round"/>
+    <!-- body -->
+    <ellipse cx="408" cy="402" rx="138" ry="116" fill="url(#clay)" stroke="#9E4126" stroke-width="7"/>
+    <ellipse cx="368" cy="360" rx="56" ry="44" fill="#FFFFFF" opacity=".16"/>
+    <!-- lid -->
+    <ellipse cx="408" cy="298" rx="88" ry="26" fill="#A94B2D" stroke="#8F371F" stroke-width="6"/>
+    <ellipse cx="408" cy="290" rx="62" ry="16" fill="#E07C53"/>
+    <ellipse cx="408" cy="268" rx="19" ry="17" fill="#FFF1D6" stroke="#B77A37" stroke-width="5"/>
+    <!-- decorative band -->
+    <path d="M292 436 Q408 480 524 436" fill="none" stroke="#FBF2E4" stroke-width="13" stroke-linecap="round" stroke-dasharray="1 27" opacity=".88"/>
+    <path d="M302 470 Q408 508 514 470" fill="none" stroke="#FBF2E4" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+  </g>
+
+  <!-- cups: two terracotta, two cream (a six-cup set) -->
+  <!-- back left terracotta cup -->
+  <g filter="url(#soft)">
+    <path d="M148 500 Q128 528 158 548" fill="none" stroke="#B24F2E" stroke-width="16" stroke-linecap="round"/>
+    <path d="M138 478 H246 L236 564 Q232 592 200 592 H184 Q152 592 148 564 Z" fill="url(#clay)" stroke="#9E4126" stroke-width="6"/>
+    <ellipse cx="192" cy="478" rx="54" ry="17" fill="#F6D9C5" stroke="#9E4126" stroke-width="6"/>
+    <ellipse cx="192" cy="482" rx="38" ry="10" fill="#8F371F" opacity=".55"/>
+    <path d="M154 534 H230" stroke="#FBF2E4" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 19" opacity=".8"/>
+  </g>
+
+  <!-- back right cream cup -->
+  <g filter="url(#soft)">
+    <path d="M652 500 Q674 528 642 548" fill="none" stroke="#D8C5AD" stroke-width="16" stroke-linecap="round"/>
+    <path d="M554 478 H662 L652 564 Q648 592 616 592 H600 Q568 592 564 564 Z" fill="url(#creamClay)" stroke="#CDB79C" stroke-width="6"/>
+    <ellipse cx="608" cy="478" rx="54" ry="17" fill="#FFFDF8" stroke="#CDB79C" stroke-width="6"/>
+    <ellipse cx="608" cy="482" rx="38" ry="10" fill="#B79A7A" opacity=".55"/>
+    <path d="M570 534 H646" stroke="#C65B36" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 19" opacity=".75"/>
+  </g>
+
+  <!-- front left cream cup -->
+  <g filter="url(#soft)">
+    <path d="M286 552 Q264 582 296 602" fill="none" stroke="#D8C5AD" stroke-width="18" stroke-linecap="round"/>
+    <path d="M262 528 H382 L372 620 Q368 650 334 650 H310 Q276 650 272 620 Z" fill="url(#creamClay)" stroke="#CDB79C" stroke-width="6"/>
+    <ellipse cx="322" cy="528" rx="60" ry="19" fill="#FFFDF8" stroke="#CDB79C" stroke-width="6"/>
+    <ellipse cx="322" cy="532" rx="43" ry="11" fill="#A87B52" opacity=".62"/>
+    <path d="M280 590 H364" stroke="#256F4B" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 21" opacity=".7"/>
+  </g>
+
+  <!-- front right terracotta cup -->
+  <g filter="url(#soft)">
+    <path d="M538 552 Q560 582 528 602" fill="none" stroke="#B24F2E" stroke-width="18" stroke-linecap="round"/>
+    <path d="M418 528 H538 L528 620 Q524 650 490 650 H466 Q432 650 428 620 Z" fill="url(#clay)" stroke="#9E4126" stroke-width="6"/>
+    <ellipse cx="478" cy="528" rx="60" ry="19" fill="#F6D9C5" stroke="#9E4126" stroke-width="6"/>
+    <ellipse cx="478" cy="532" rx="43" ry="11" fill="#8F371F" opacity=".55"/>
+    <path d="M436 590 H520" stroke="#FBF2E4" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 21" opacity=".82"/>
+  </g>
+
+  <!-- tiny scattered tea leaves -->
+  <g fill="#256F4B" opacity=".55">
+    <path d="M106 610 C118 596 136 594 146 604 C134 618 116 620 106 610 Z"/>
+    <path d="M664 606 C676 592 694 590 704 600 C692 614 674 616 664 606 Z"/>
+  </g>
+</svg>

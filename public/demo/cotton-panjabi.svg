@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Folded cotton panjabi">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF9EE"/>
+      <stop offset="1" stop-color="#F6E3CC"/>
+    </linearGradient>
+    <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8AB89B"/>
+      <stop offset=".55" stop-color="#5C967C"/>
+      <stop offset="1" stop-color="#3F7A61"/>
+    </linearGradient>
+    <linearGradient id="sleeve" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#77AA8D"/>
+      <stop offset="1" stop-color="#3F7A61"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#2E4C3D" flood-opacity=".3"/>
+    </filter>
+    <pattern id="linen" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 7H14M7 0V14" stroke="#FFFFFF" stroke-width="1" opacity=".1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <!-- arch backdrop -->
+  <path d="M170 690 V300 C170 160 280 72 400 72 C520 72 630 160 630 300 V690 Z" fill="#EFB495" opacity=".32"/>
+  <circle cx="652" cy="170" r="84" fill="#EAA83F" opacity=".45"/>
+  <circle cx="140" cy="640" r="120" fill="#256F4B" opacity=".1"/>
+
+  <!-- little brass tray -->
+  <ellipse cx="640" cy="676" rx="96" ry="26" fill="#B77A37" opacity=".38"/>
+  <ellipse cx="640" cy="668" rx="68" ry="16" fill="#EAA83F" opacity=".55"/>
+
+  <ellipse cx="400" cy="686" rx="270" ry="37" fill="#4A2D18" opacity=".3" filter="url(#blur)"/>
+
+  <g filter="url(#soft)">
+    <!-- folded sleeves -->
+    <path d="M286 322 L224 512 Q216 538 242 544 L334 562 L356 430 Z" fill="url(#sleeve)"/>
+    <path d="M514 322 L576 512 Q584 538 558 544 L466 562 L444 430 Z" fill="url(#sleeve)"/>
+    <path d="M242 544 L334 562 L330 586 L238 568 Q222 562 228 546 Z" fill="#2F6650" opacity=".8"/>
+    <path d="M558 544 L466 562 L470 586 L562 568 Q578 562 572 546 Z" fill="#2F6650" opacity=".8"/>
+
+    <!-- folded body -->
+    <path d="M244 334 Q266 286 400 286 Q534 286 556 334 L602 640 Q606 674 570 678 H230 Q194 674 198 640 Z" fill="url(#cloth)"/>
+    <path d="M244 334 Q266 286 400 286 Q534 286 556 334 L602 640 Q606 674 570 678 H230 Q194 674 198 640 Z" fill="url(#linen)"/>
+
+    <!-- side folds -->
+    <path d="M198 640 Q300 660 400 652 Q502 644 602 640" fill="none" stroke="#2B5C47" stroke-width="7" opacity=".32"/>
+    <path d="M222 402 Q256 380 276 348" fill="none" stroke="#2B5C47" stroke-width="5" stroke-linecap="round" opacity=".28"/>
+    <path d="M578 402 Q544 380 524 348" fill="none" stroke="#2B5C47" stroke-width="5" stroke-linecap="round" opacity=".28"/>
+    <path d="M252 548 Q400 576 548 548" fill="none" stroke="#2B5C47" stroke-width="6" stroke-linecap="round" opacity=".22"/>
+    <path d="M236 608 Q400 636 564 608" fill="none" stroke="#2B5C47" stroke-width="6" stroke-linecap="round" opacity=".2"/>
+
+    <!-- neck opening -->
+    <path d="M400 282 L352 310 Q371 354 400 362 Q429 354 448 310 Z" fill="#FFF7EA"/>
+    <path d="M352 310 Q371 354 400 362 Q429 354 448 310" fill="none" stroke="#D6E9DC" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- placket -->
+    <rect x="384" y="352" width="32" height="172" rx="10" fill="#DDEFE3"/>
+    <path d="M384 524 H416" stroke="#B9DFC7" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="400" cy="386" r="7" fill="#FFF7EA" stroke="#8AB89B" stroke-width="3"/>
+    <circle cx="400" cy="428" r="7" fill="#FFF7EA" stroke="#8AB89B" stroke-width="3"/>
+    <circle cx="400" cy="470" r="7" fill="#FFF7EA" stroke="#8AB89B" stroke-width="3"/>
+
+    <!-- cream embroidery either side of the placket -->
+    <g fill="none" stroke="#FFF1D6" stroke-width="4.5" stroke-linecap="round" opacity=".92">
+      <path d="M370 380 C352 398 352 420 370 438"/>
+      <path d="M430 380 C448 398 448 420 430 438"/>
+      <path d="M370 448 C354 466 354 486 370 504"/>
+      <path d="M430 448 C446 466 446 486 430 504"/>
+    </g>
+    <g fill="#FFF1D6" opacity=".95">
+      <circle cx="358" cy="399" r="5"/>
+      <circle cx="354" cy="428" r="4"/>
+      <circle cx="442" cy="399" r="5"/>
+      <circle cx="446" cy="428" r="4"/>
+      <circle cx="360" cy="466" r="4"/>
+      <circle cx="356" cy="493" r="5"/>
+      <circle cx="440" cy="466" r="4"/>
+      <circle cx="444" cy="493" r="5"/>
+    </g>
+  </g>
+
+  <!-- small price tag tucked at the bottom corner -->
+  <g transform="rotate(-8 214 654)">
+    <rect x="182" y="636" width="74" height="38" rx="10" fill="#FFF7EA" stroke="#D9C3A5" stroke-width="3"/>
+    <circle cx="196" cy="655" r="5" fill="#D4582F"/>
+    <path d="M210 648 H242 M210 660 H234" stroke="#B9A58D" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

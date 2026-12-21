@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Nakshi Kantha cushion cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF8EC"/>
+      <stop offset="1" stop-color="#F2DEC5"/>
+    </linearGradient>
+    <linearGradient id="cushion" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F0B24B"/>
+      <stop offset="1" stop-color="#D9932D"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="24" stdDeviation="20" flood-color="#55331A" flood-opacity=".32"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="132" cy="152" r="112" fill="#EAA83F" opacity=".38"/>
+  <circle cx="670" cy="642" r="134" fill="#256F4B" opacity=".12"/>
+
+  <!-- cane chair back -->
+  <g fill="none" stroke="#B77A37" opacity=".56">
+    <path d="M86 700 V340 C86 160 232 62 400 62 C568 62 714 160 714 340 V700" stroke-width="30" stroke-linecap="round"/>
+    <path d="M130 700 V350 C130 190 252 106 400 106 C548 106 670 190 670 350 V700" stroke-width="12" stroke-linecap="round"/>
+    <path d="M174 700 V360 C174 220 270 148 400 148 C530 148 626 220 626 360 V700" stroke-width="8" stroke-linecap="round"/>
+    <path d="M108 444 H692 M118 520 H682" stroke-width="6" stroke-dasharray="4 20" stroke-linecap="round"/>
+  </g>
+
+  <!-- floor shadow -->
+  <ellipse cx="400" cy="700" rx="286" ry="34" fill="#4A2D18" opacity=".3" filter="url(#blur)"/>
+
+  <!-- cushion cover -->
+  <g transform="rotate(-4 400 416)" filter="url(#soft)">
+    <!-- outer brick-red border -->
+    <rect x="164" y="196" width="472" height="456" rx="58" fill="#B7442A"/>
+    <rect x="180" y="212" width="440" height="424" rx="46" fill="#C95B3A"/>
+
+    <!-- main mustard field -->
+    <rect x="202" y="232" width="396" height="384" rx="34" fill="url(#cushion)"/>
+    <rect x="202" y="232" width="396" height="384" rx="34" fill="none" stroke="#9C5A18" stroke-width="4" opacity=".4"/>
+
+    <!-- running stitch borders -->
+    <rect x="224" y="254" width="352" height="340" rx="24" fill="none" stroke="#FFF7EA" stroke-width="6" stroke-linecap="round" stroke-dasharray="15 11"/>
+    <rect x="240" y="270" width="320" height="308" rx="18" fill="none" stroke="#7A2F1B" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 13" opacity=".7"/>
+
+    <!-- corner motifs -->
+    <g fill="#256F4B">
+      <path d="M270 304 l24 16 -24 16 -24 -16 z"/>
+      <path d="M530 304 l24 16 -24 16 -24 -16 z"/>
+      <path d="M270 528 l24 16 -24 16 -24 -16 z"/>
+      <path d="M530 528 l24 16 -24 16 -24 -16 z"/>
+    </g>
+    <g fill="#FFF7EA">
+      <circle cx="270" cy="320" r="7"/>
+      <circle cx="530" cy="320" r="7"/>
+      <circle cx="270" cy="544" r="7"/>
+      <circle cx="530" cy="544" r="7"/>
+    </g>
+
+    <!-- outer petals -->
+    <g transform="translate(400 424)">
+      <g fill="#FFF7EA" opacity=".96">
+        <ellipse cx="0" cy="-148" rx="21" ry="38"/>
+        <ellipse cx="0" cy="-148" rx="21" ry="38" transform="rotate(30)"/>
+        <ellipse cx="0" cy="-148" rx="21" ry="38" transform="rotate(60)"/>
+        <ellipse cx="0" cy="-148" rx="21" ry="38" transform="rotate(90)"/>
+        <ellipse cx="0" cy="-148" rx="21" ry="38" transform="rotate(120)"/>
+        <ellipse cx="0" cy="-148" rx="21" ry="38" transform="rotate(150)"/>
+        <ellipse cx="0" cy="-148" rx="21" ry="38" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-148" rx="21" ry="38" transform="rotate(210)"/>
+        <ellipse cx="0" cy="-148" rx="21" ry="38" transform="rotate(240)"/>
+        <ellipse cx="0" cy="-148" rx="21" ry="38" transform="rotate(270)"/>
+        <ellipse cx="0" cy="-148" rx="21" ry="38" transform="rotate(300)"/>
+        <ellipse cx="0" cy="-148" rx="21" ry="38" transform="rotate(330)"/>
+      </g>
+      <g fill="#B7442A">
+        <circle cx="0" cy="-148" r="9"/>
+        <circle cx="0" cy="-148" r="9" transform="rotate(30)"/>
+        <circle cx="0" cy="-148" r="9" transform="rotate(60)"/>
+        <circle cx="0" cy="-148" r="9" transform="rotate(90)"/>
+        <circle cx="0" cy="-148" r="9" transform="rotate(120)"/>
+        <circle cx="0" cy="-148" r="9" transform="rotate(150)"/>
+        <circle cx="0" cy="-148" r="9" transform="rotate(180)"/>
+        <circle cx="0" cy="-148" r="9" transform="rotate(210)"/>
+        <circle cx="0" cy="-148" r="9" transform="rotate(240)"/>
+        <circle cx="0" cy="-148" r="9" transform="rotate(270)"/>
+        <circle cx="0" cy="-148" r="9" transform="rotate(300)"/>
+        <circle cx="0" cy="-148" r="9" transform="rotate(330)"/>
+      </g>
+
+      <!-- inner flower -->
+      <circle cx="0" cy="0" r="102" fill="#B7442A"/>
+      <circle cx="0" cy="0" r="86" fill="none" stroke="#FFF7EA" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="70" fill="#FFF7EA"/>
+      <g fill="#256F4B">
+        <ellipse cx="0" cy="-42" rx="17" ry="27"/>
+        <ellipse cx="0" cy="-42" rx="17" ry="27" transform="rotate(45)"/>
+        <ellipse cx="0" cy="-42" rx="17" ry="27" transform="rotate(90)"/>
+        <ellipse cx="0" cy="-42" rx="17" ry="27" transform="rotate(135)"/>
+        <ellipse cx="0" cy="-42" rx="17" ry="27" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-42" rx="17" ry="27" transform="rotate(225)"/>
+        <ellipse cx="0" cy="-42" rx="17" ry="27" transform="rotate(270)"/>
+        <ellipse cx="0" cy="-42" rx="17" ry="27" transform="rotate(315)"/>
+      </g>
+      <circle cx="0" cy="0" r="24" fill="#EAA83F" stroke="#FFF7EA" stroke-width="5"/>
+      <circle cx="0" cy="0" r="7" fill="#7A2F1B"/>
+    </g>
+
+    <!-- small running-stitch sprigs -->
+    <g fill="none" stroke="#7A2F1B" stroke-width="4" stroke-linecap="round" opacity=".62">
+      <path d="M296 404 Q318 388 340 394"/>
+      <path d="M460 394 Q482 388 504 404"/>
+      <path d="M330 462 Q352 476 376 470"/>
+      <path d="M424 470 Q448 476 470 462"/>
+    </g>
+    <g fill="#FFF7EA" opacity=".9">
+      <circle cx="304" cy="396" r="4"/>
+      <circle cx="322" cy="386" r="4"/>
+      <circle cx="496" cy="396" r="4"/>
+      <circle cx="478" cy="386" r="4"/>
+    </g>
+
+    <!-- highlight sheen -->
+    <path d="M218 250 Q330 238 400 238 Q480 238 580 252 L580 286 Q480 270 400 270 Q320 270 218 284 Z" fill="#FFFFFF" opacity=".12"/>
+  </g>
+</svg>
