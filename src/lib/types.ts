@@ -8,7 +8,17 @@ export interface Store {
   slug: string;
   whatsapp_number: string;
   logo_url: string | null;
+  ai_generation_limit: number;
+  ai_generations_used_this_month: number;
+  ai_usage_reset_at: string | null;
   created_at: string;
+}
+
+export interface AiUsage {
+  limit: number;
+  used: number;
+  remaining: number;
+  resetAt: string | null;
 }
 
 export interface Product {
@@ -64,6 +74,7 @@ export interface DashboardStats {
 export interface ActionFailure {
   ok: false;
   error: string;
+  message?: string;
   fieldErrors?: Record<string, string[] | undefined>;
 }
 
