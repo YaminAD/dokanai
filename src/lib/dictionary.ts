@@ -222,6 +222,7 @@ const en = {
     title: "Your products",
     subtitle: "{count} products in your shop. Edit, hide or add a new one any time.",
     add: "Add product",
+    exportCsv: "Export CSV",
     emptyTitle: "No products yet",
     emptyBody:
       "Upload one photo. AI writes the title, description, tags and a price range in Bangla and English. You only check and save.",
@@ -288,6 +289,10 @@ const en = {
     loadingStep3: "Picking a category, tags and a fair price range",
     needPhoto: "Add at least one photo before asking AI.",
     aiError: "AI could not write the listing right now. Please try again.",
+    aiUsageRemaining: "{remaining} of {limit} AI drafts left this month",
+    aiUsageReset: "Resets on {date}",
+    aiLimitReached:
+      "Monthly AI listing limit reached. You can still write and save your product by hand, or try again next month.",
     previewTitle: "Your listing will appear here",
     previewBody:
       "Title and description in two languages, category, search tags and a suggested BDT price range.",
@@ -352,6 +357,7 @@ const en = {
     emptyBody:
       "Share your catalog link to start getting orders. Each new request will show up here with the buyer's name, phone and address.",
     emptyCta: "Open my shop",
+    exportCsv: "Export CSV",
     tableOrder: "Order",
     tableCustomer: "Customer",
     tableProduct: "Product",
@@ -662,6 +668,7 @@ const bn: Dictionary = {
     title: "আপনার পণ্য",
     subtitle: "আপনার দোকানে {count} টি পণ্য আছে। যখন খুশি এডিট করুন, লুকান বা নতুনটি যোগ করুন।",
     add: "পণ্য যোগ করুন",
+    exportCsv: "CSV এক্সপোর্ট",
     emptyTitle: "এখনো কোনো পণ্য নেই",
     emptyBody:
       "একটি ছবি আপলোড করুন। AI বাংলা ও ইংরেজিতে নাম, বিবরণ, ট্যাগ আর দামের পরিসর লিখে দেবে। আপনাকে শুধু দেখে সেভ করতে হবে।",
@@ -728,6 +735,10 @@ const bn: Dictionary = {
     loadingStep3: "ক্যাটাগরি, ট্যাগ আর সঠিক দামের পরিসর ঠিক করছে",
     needPhoto: "AI-কে লেখানোর আগে অন্তত একটি ছবি দিন।",
     aiError: "এই মুহূর্তে AI লিস্টিং লিখতে পারেনি। আবার চেষ্টা করুন।",
+    aiUsageRemaining: "এই মাসে {limit}টির মধ্যে {remaining}টি AI খসড়া বাকি আছে",
+    aiUsageReset: "রিসেট হবে {date} তারিখে",
+    aiLimitReached:
+      "এই মাসের AI লিস্টিংয়ের সীমা শেষ। হাতে লিখে পণ্য সেভ করতে পারেন, অথবা পরের মাসে আবার চেষ্টা করুন।",
     previewTitle: "আপনার লিস্টিং এখানে দেখা যাবে",
     previewBody:
       "দুই ভাষায় নাম ও বিবরণ, ক্যাটাগরি, সার্চ ট্যাগ আর টাকায় সাজেস্টেড দামের পরিসর।",
@@ -791,6 +802,7 @@ const bn: Dictionary = {
     emptyBody:
       "অর্ডার পেতে আপনার ক্যাটালগের লিংক শেয়ার করুন। প্রতিটি নতুন অনুরোধ ক্রেতার নাম, ফোন ও ঠিকানাসহ এখানে দেখা যাবে।",
     emptyCta: "আমার দোকান খুলুন",
+    exportCsv: "CSV এক্সপোর্ট",
     tableOrder: "অর্ডার",
     tableCustomer: "ক্রেতা",
     tableProduct: "পণ্য",
