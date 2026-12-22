@@ -134,11 +134,41 @@ Output:
 
 The function validates the provider's JSON with Zod. Any missing key, unknown provider, timeout, HTTP error or invalid response falls back to `src/lib/ai/mock.ts`. The UI reads `meta.source` and `meta.notice` to explain whether the draft came from AI or from the sample library.
 
+### Monthly AI listing cap
+
+Each store has a monthly AI listing-generation cap.
+
+- **Columns on `stores`:**
+  - `ai_generation_limit` (integer, default `50`)
+  - `ai_generations_used_this_month` (integer, default `0`)
+  - `ai_usage_reset_at` (timestamptz, default start of the next Dhaka calendar month)
+- **Check:** `generateProductListing()` reads the seller's usage before it calls the provider (and before the mock draft) and throws `Monthly AI listing limit reached` when usage is at or over the limit. The provider is not called in that case.
+- **Increment:** The counter increases only after a successful generation, including mock drafts and provider fallbacks.
+- **Reset:** `reset_ai_usage_if_due()` (server helper `resetAiUsageIfDue()` in `src/lib/ai/usage.ts`) clears the counter when `ai_usage_reset_at` has passed and sets `ai_usage_reset_at` to the start of the next Dhaka calendar month.
+- **RPCs (security definer, owned by `postgres`, check `auth.uid()` owns the store):**
+  - `get_ai_usage()` — resets when due and returns `limit`, `used`, `remaining`, `reset_at`.
+  - `increment_ai_generation()` — resets when due, then increments by 1 if under the limit.
+  - `reset_ai_usage_if_due()` — resets only the logged-in seller's store when due.
+- **RLS / trigger:** Sellers can read their own usage through the existing stores select policy. A trigger `protect_store_ai_usage` forces the default values on insert and keeps the old values on update for seller sessions, so a seller cannot set the limit or counter directly. Only the service role (and the postgres-owned RPCs) can change them.
+- **UI:** `/dashboard/products/new` shows the remaining count, the reset date when the limit is reached, and a friendly Bangla/English message. The limit applies in live mock mode too.
+- **Migration:** `supabase/migrations/2026-12-22-ai-usage-cap-csv-export.sql` applies the same changes to an existing database. `supabase/schema.sql` includes them for fresh installs.
+
+### CSV export
+
+Two seller-only routes stream CSV downloads with a UTF-8 BOM (for Bangla in Excel) and RFC 4180 escaping for commas, quotes and newlines. Both require a logged-in seller and read only that seller's own store through RLS.
+
+- **Products:** `GET /api/dashboard/products/export` — button on `/dashboard/products`.
+  - Columns: `id`, `store_id`, `title_en`, `title_bn`, `description_en`, `description_bn`, `price`, `category`, `tags`, `images`, `status`, `created_at`.
+  - `tags` are joined with `; ` and `images` with ` | `.
+- **Orders:** `GET /api/dashboard/orders/export` — button on `/dashboard/orders`.
+  - Columns: `order_id`, `product_title`, `customer_name`, `customer_phone`, `quantity`, `address`, `notes`, `status`, `created_at`.
+  - `product_title` uses the product's English title, or the Bangla title if English is missing, or an empty cell if the product was removed.
+
 ### Row Level Security
 
 The SQL in `supabase/schema.sql` enables RLS on every table.
 
-- **stores:** readable by everyone because the shop profile is public catalog data. Insert, update and delete require `owner_id = auth.uid()`.
+- **stores:** readable by everyone because the shop profile is public catalog data (including the seller's own AI usage fields). Insert, update and delete require `owner_id = auth.uid()`. The `protect_store_ai_usage` trigger blocks sellers from setting `ai_generation_limit`, `ai_generations_used_this_month` or `ai_usage_reset_at` directly on insert or update; the security-definer RPCs and the service role can still change them.
 - **products:** anyone can read rows where `status = 'active'`. A seller can read all products in their own shop, including drafts. Insert, update and delete require ownership, checked through the security-definer helper `owns_store(store_id)`.
 - **orders:** anyone can insert a `new` order only for an active product that belongs to the given shop. Buyers cannot read orders back. Only the shop owner can select, update or delete orders for their shop.
 - **storage:** both buckets are public for reading. Upload, update and delete require the file path to start with the seller's own user ID (`<auth.uid()>/...`).
@@ -259,7 +289,8 @@ cp .env.example .env.local
 1. Open your Supabase project.
 2. Go to **SQL Editor** and create a new query.
 3. Paste the full contents of `supabase/schema.sql` and run it.
-4. This creates the `stores`, `products` and `orders` tables, all RLS policies, the `owns_store` helper, and the two public storage buckets with upload rules.
+4. This creates the `stores`, `products` and `orders` tables, all RLS policies, the `owns_store` helper, the AI usage cap functions/trigger, and the two public storage buckets with upload rules.
+5. Existing projects: run `supabase/migrations/2026-12-22-ai-usage-cap-csv-export.sql` in the SQL Editor to add the AI usage cap columns, trigger and RPCs.
 
 ### 4. Configure Supabase Auth
 
