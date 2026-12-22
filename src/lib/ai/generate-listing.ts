@@ -7,6 +7,11 @@ import {
 } from "../validation";
 import { buildMockGeneration } from "./mock";
 import {
+  AI_LIMIT_REACHED_ERROR,
+  getAiUsage,
+  incrementAiGeneration,
+} from "./usage";
+import {
   generationResultSchema,
   listingOutputSchema,
   type GenerationResult,
@@ -232,9 +237,7 @@ function normalizeListing(raw: unknown): ProductListing {
   return listingOutputSchema.parse(raw);
 }
 
-export async function generateProductListing(input: GenerateListingInput): Promise<GenerationResult> {
-  const parsedInput = generateListingInputSchema.parse(input);
-
+async function buildListing(parsedInput: GenerateListingInput): Promise<GenerationResult> {
   const requestedProvider = (process.env.AI_PROVIDER ?? "openai").trim().toLowerCase();
 
   if (requestedProvider === "mock") {
@@ -271,4 +274,21 @@ export async function generateProductListing(input: GenerateListingInput): Promi
     console.warn(`[DokanAI][ai] Provider "${provider}" failed, using the sample draft instead: ${message}`);
     return buildMockGeneration(parsedInput, "provider_error");
   }
+}
+
+export async function generateProductListing(input: GenerateListingInput): Promise<GenerationResult> {
+  const parsedInput = generateListingInputSchema.parse(input);
+
+  // Per-store monthly cap. This runs before the provider (and before the mock
+  // draft) so a seller over the limit never triggers a provider call.
+  const usage = await getAiUsage();
+  if (usage && usage.used >= usage.limit) {
+    throw new Error(AI_LIMIT_REACHED_ERROR);
+  }
+
+  const result = await buildListing(parsedInput);
+
+  // Count only successful generations, including mock drafts and fallbacks.
+  await incrementAiGeneration();
+  return result;
 }
