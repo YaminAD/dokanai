@@ -1,5 +1,13 @@
 # DokanAI
 
+> **TL;DR for reviewers**
+>
+> DokanAI helps a small shop owner in Bangladesh list products and take orders from a phone. The seller uploads product photos, AI writes the listing in Bangla and English, the shop gets a public catalog link, and buyer orders land in the seller's dashboard.
+>
+> - **Live demo:** https://dokanai-self.vercel.app (demo login `demo@dokanai.app` / `demo12345`)
+> - **Architecture:** Next.js 16 App Router on Vercel, Supabase for Auth, Postgres with Row Level Security and Storage, and one server-side AI call that falls back to sample drafts when no key is set.
+> - **Demo GIF:** ![Demo](docs/demo.gif)
+
 **An AI product-listing and order assistant for small e-commerce sellers in Bangladesh.**
 
 DokanAI helps a small shop owner or Facebook-page seller list products and take orders from a low-end Android phone. The seller uploads a product photo, AI writes the listing in Bangla and English, and the shop gets a public catalog link. Buyers order through WhatsApp or a short order form, and every order lands in the seller's dashboard.
@@ -386,6 +394,33 @@ Without Supabase variables, the landing page, login and signup pages still rende
 6. Run `npm run seed` once from your computer with `.env.local` pointing at the production Supabase project and `NEXT_PUBLIC_APP_URL` set to the Vercel URL. This creates the demo shop on the live site. If you changed the data model, rerun `supabase/schema.sql` first.
 
 The live demo is deployed at https://dokanai-self.vercel.app. Pushes to `main` on GitHub redeploy it automatically.
+
+---
+
+## Production mode checklist
+
+Before a real shop uses this app with real customer data:
+
+- [ ] **Remove or change the demo account.** Delete the seeded `demo@dokanai.app` user in Supabase **Authentication → Users** (or reseed with `SEED_DEMO_EMAIL` and `SEED_DEMO_PASSWORD` set to a strong password). Never leave `demo12345` active on a live shop.
+- [ ] **Set `AI_API_KEY` in the deployment environment.** Add `AI_PROVIDER`, `AI_API_KEY` (and optionally `AI_MODEL`) in Vercel **Project Settings → Environment Variables**, then redeploy. Without a key, listings come from the mock sample drafts.
+- [ ] **Set the per-store AI generation cap.** Each store defaults to 50 listings per month. To change it for a store, run this in the Supabase SQL Editor (sellers cannot change it themselves because of the `protect_store_ai_usage` trigger):
+
+  ```sql
+  update public.stores set ai_generation_limit = 200 where id = '<store-id>';
+  ```
+
+- [ ] **Enable database backups and verify CSV export.** Turn on daily backups (or point-in-time recovery) on the Supabase project plan. Then log in as the seller, click **Export CSV** on `/dashboard/products` and `/dashboard/orders`, and open both files in Excel to check that Bangla text shows correctly.
+- [ ] **Add error monitoring.** Wire an error tracker (for example Sentry) into the Next.js app and check that server action errors and failed AI calls are reported.
+- [ ] **Isolate each client's Supabase and Vercel projects.** Each client shop gets its own Supabase project, its own Vercel project and its own environment variables. Do not share one database or one deployment between clients.
+
+---
+
+## What I'd build next
+
+- **Courier booking integration (Pathao / Steadfast):** send a confirmed order to the courier from the dashboard and store the tracking number on the order.
+- **COD reconciliation view:** compare cash-on-delivery orders with courier payouts and mark which orders were paid.
+- **Bulk product import (CSV and batch photo upload):** add many products at once instead of one form at a time.
+- **WhatsApp order-status notifications:** message the buyer when an order moves to confirmed or delivered.
 
 ---
 
