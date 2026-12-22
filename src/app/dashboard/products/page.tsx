@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CheckCircle2, Package, Pencil, Plus, Sparkles } from "lucide-react";
+import { CheckCircle2, Download, Package, Pencil, Plus, Sparkles } from "lucide-react";
 import { DeleteProductButton } from "@/components/delete-product-button";
 import { ProductStatusBadge } from "@/components/order-status-badge";
 import { getCategoryLabel } from "@/lib/catalog";
@@ -54,12 +54,22 @@ export default async function ProductsPage({
             {t.products.subtitle.replace("{count}", formatNumber(products.length, locale))}
           </p>
         </div>
-        {products.length > 0 && (
-          <Link href="/dashboard/products/new" className="btn btn-primary shrink-0">
-            <Plus className="size-5" strokeWidth={2.6} aria-hidden="true" />
-            {t.products.add}
-          </Link>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          <a
+            href="/api/dashboard/products/export"
+            download
+            className="btn btn-soft min-h-11 shrink-0 px-3.5 text-sm"
+          >
+            <Download className="size-4" aria-hidden="true" />
+            {t.products.exportCsv}
+          </a>
+          {products.length > 0 && (
+            <Link href="/dashboard/products/new" className="btn btn-primary shrink-0">
+              <Plus className="size-5" strokeWidth={2.6} aria-hidden="true" />
+              {t.products.add}
+            </Link>
+          )}
+        </div>
       </header>
 
       {toast && (
