@@ -8,6 +8,17 @@ The interface supports **English and Bangla** with a one-tap switch. The choice 
 
 ---
 
+## Live demo
+
+- **App:** https://dokanai-self.vercel.app
+- **Demo shop catalog:** https://dokanai-self.vercel.app/s/ronger-haat
+- **Demo seller login:** `demo@dokanai.app` / `demo12345`
+- **Source:** https://github.com/YaminAD/dokanai
+
+The live app runs on the free Vercel plan with a free Supabase project. The AI listing runs in mock mode (sample drafts) until an `AI_API_KEY` is added to Vercel. Google sign-in needs a Google Cloud OAuth client, so only email sign-in is enabled in the live demo.
+
+---
+
 ## What it does
 
 - **Seller accounts:** email/password and Google sign-in through Supabase Auth.
@@ -138,16 +149,40 @@ All database writes also pass through Zod validation in server actions. The brow
 
 ## Screenshots
 
-Screenshot files are not committed yet. Save your own images under `docs/screenshots/` using the names below.
+Real screenshots from the live app at https://dokanai-self.vercel.app, taken at phone width.
 
-| Screen | Placeholder file | What to capture |
-| --- | --- | --- |
-| Landing page | `docs/screenshots/landing.png` | Hero headline in Bangla and English, product preview card, three-step section |
-| AI product form | `docs/screenshots/ai-product-form.png` | Photos uploaded, AI loading state, generated draft fields |
-| Public catalog | `docs/screenshots/catalog.png` | `/s/ronger-haat` on a phone width with WhatsApp buttons |
-| Order form | `docs/screenshots/order-form.png` | `/order/[productId]` with product summary and form |
-| Seller dashboard | `docs/screenshots/dashboard.png` | Stats, 7-day chart, shop link and recent orders |
-| Orders | `docs/screenshots/orders.png` | Order table or mobile cards with status dropdown |
+| Screen | File |
+| --- | --- |
+| Landing page | `docs/screenshots/landing.png` |
+| AI product form | `docs/screenshots/ai-product-form.png` |
+| Public catalog | `docs/screenshots/catalog.png` |
+| Order form | `docs/screenshots/order-form.png` |
+| Seller dashboard | `docs/screenshots/dashboard.png` |
+| Orders | `docs/screenshots/orders.png` |
+
+### Landing page
+
+![Landing page](docs/screenshots/landing.png)
+
+### AI product form
+
+![AI product form](docs/screenshots/ai-product-form.png)
+
+### Public catalog
+
+![Public catalog](docs/screenshots/catalog.png)
+
+### Order form
+
+![Order form](docs/screenshots/order-form.png)
+
+### Seller dashboard
+
+![Seller dashboard](docs/screenshots/dashboard.png)
+
+### Orders
+
+![Orders](docs/screenshots/orders.png)
 
 ---
 
@@ -319,7 +354,7 @@ Without Supabase variables, the landing page, login and signup pages still rende
 5. In Supabase **Authentication → URL Configuration**, set the Site URL to your Vercel URL and add `https://<your-vercel-domain>/auth/callback` to the redirect URLs. Also add the Vercel URL to the Google OAuth authorized origins if you use Google sign-in.
 6. Run `npm run seed` once from your computer with `.env.local` pointing at the production Supabase project and `NEXT_PUBLIC_APP_URL` set to the Vercel URL. This creates the demo shop on the live site. If you changed the data model, rerun `supabase/schema.sql` first.
 
-No deployment was made from this workspace because no Supabase, Vercel or AI accounts were connected.
+The live demo is deployed at https://dokanai-self.vercel.app. Pushes to `main` on GitHub redeploy it automatically.
 
 ---
 
@@ -328,7 +363,8 @@ No deployment was made from this workspace because no Supabase, Vercel or AI acc
 - `npm run lint` — passed
 - `npm run typecheck` — passed
 - `npm run build` — passed (Next.js 16.5.3, all routes compiled)
-- Live Supabase flows, Google sign-in, seed execution, AI provider calls and the Vercel deployment were not run here because credentials and accounts were not available.
+- Seed script — ran against the live Supabase project (demo shop, 4 products, 3 orders)
+- Live site — checked on https://dokanai-self.vercel.app: landing page, public catalog, WhatsApp order links, demo email login, seller dashboard, orders list, order status change, AI draft in mock mode, product save and product delete
+- Order form — submitted a test order; it appeared in the seller dashboard with status `new` and changed to `confirmed`. The test order was removed afterwards.
+- Not tested live: Google sign-in (no Google Cloud OAuth client), real AI provider calls (no AI key, mock mode only), and a second seller account for cross-account access checks.
 - Demo artwork is bundled as SVG files in `public/demo/` so the seed works without external image hosting.
-
-Before going live, run through these checks with your own Supabase project: sign up, create a shop, upload a photo, generate and edit a listing, open the catalog on a phone, place an order, change its status, and confirm that a second seller cannot read or edit the first seller's data.
