@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { ProductForm } from "@/components/product-form";
+import { getAiUsage } from "@/lib/ai/usage";
 import { getAuthUser } from "@/lib/auth";
 import { getMyStore } from "@/lib/data";
 import { getDictionary } from "@/lib/dictionary";
@@ -16,6 +17,7 @@ export default async function NewProductPage() {
 
   const locale = await getLocale();
   const t = getDictionary(locale);
+  const aiUsage = await getAiUsage();
 
   return (
     <div className="space-y-5 sm:space-y-6">
@@ -29,7 +31,7 @@ export default async function NewProductPage() {
         </p>
       </header>
 
-      <ProductForm locale={locale} userId={user.id} />
+      <ProductForm locale={locale} userId={user.id} aiUsage={aiUsage} />
     </div>
   );
 }
