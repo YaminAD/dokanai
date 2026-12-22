@@ -26,9 +26,9 @@ import {
 } from "@/lib/catalog";
 import { getDictionary, formatMessage } from "@/lib/dictionary";
 import type { Locale } from "@/lib/locale";
-import type { Product, ProductStatus } from "@/lib/types";
+import type { AiUsage, Product, ProductStatus } from "@/lib/types";
 import { UploadError, uploadProductPhoto } from "@/lib/upload";
-import { cn, formatTaka } from "@/lib/utils";
+import { cn, formatDate, formatNumber, formatTaka } from "@/lib/utils";
 
 type FieldErrors = Record<string, string[] | undefined>;
 type PhotoErrorCode = "tooMany" | "notImage" | "tooLarge" | "uploadFailed";
@@ -158,10 +158,12 @@ export function ProductForm({
   locale,
   userId,
   product,
+  aiUsage,
 }: {
   locale: Locale;
   userId: string;
   product?: Product;
+  aiUsage?: AiUsage | null;
 }) {
   const router = useRouter();
   const t = getDictionary(locale);
@@ -186,6 +188,10 @@ export function ProductForm({
   const [meta, setMeta] = useState<GenerationMeta | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
+  const aiLimit = aiUsage ? aiUsage.limit : null;
+  const aiResetAt = aiUsage?.resetAt ?? null;
+  const [remaining, setRemaining] = useState<number | null>(aiUsage ? aiUsage.remaining : null);
+  const limitReached = remaining !== null && remaining <= 0;
 
   const [titleEn, setTitleEn] = useState(product?.title_en ?? "");
   const [titleBn, setTitleBn] = useState(product?.title_bn ?? "");
@@ -332,6 +338,11 @@ export function ProductForm({
           router.push(`/login?next=${encodeURIComponent("/dashboard/products/new")}`);
           return;
         }
+        if (result.error === "ai_limit_reached") {
+          setRemaining(0);
+          setAiError(tf.aiLimitReached);
+          return;
+        }
         setAiError(result.fieldErrors?.images ? tf.needPhoto : tf.aiError);
         return;
       }
@@ -357,6 +368,7 @@ export function ProductForm({
         ),
       );
       setMeta(resultMeta);
+      setRemaining((current) => (current === null ? null : Math.max(current - 1, 0)));
       setFieldErrors({});
       setSaveError(null);
 
@@ -435,7 +447,7 @@ export function ProductForm({
           ? { tone: "mock" as const, text: tf.noticeMock, badge: tf.mockBadge }
           : null;
 
-  const canUseAi = images.length > 0 && uploadingCount === 0 && !isGenerating;
+  const canUseAi = images.length > 0 && uploadingCount === 0 && !isGenerating && !limitReached;
 
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
@@ -547,6 +559,32 @@ export function ProductForm({
           </div>
 
           <div className="mt-5 space-y-5">
+            {remaining !== null && aiLimit !== null && (
+              <div
+                role={limitReached ? "alert" : undefined}
+                className={cn(
+                  "rounded-2xl border px-4 py-3 text-sm font-semibold leading-relaxed",
+                  limitReached
+                    ? "border-honey-300/80 bg-honey-50 text-[#7a4a08]"
+                    : "border-ink/10 bg-cream-50 text-ink/65",
+                )}
+              >
+                <p>
+                  {limitReached
+                    ? tf.aiLimitReached
+                    : formatMessage(tf.aiUsageRemaining, {
+                        remaining: formatNumber(remaining, locale),
+                        limit: formatNumber(aiLimit, locale),
+                      })}
+                </p>
+                {limitReached && aiResetAt && (
+                  <p className="mt-1 text-xs font-semibold text-ink/50">
+                    {formatMessage(tf.aiUsageReset, { date: formatDate(aiResetAt, locale) })}
+                  </p>
+                )}
+              </div>
+            )}
+
             <fieldset>
               <legend className="field-label">{tf.conditionLabel}</legend>
               <div className="grid grid-cols-2 gap-2">
