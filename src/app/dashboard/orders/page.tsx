@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { MapPin, Package, Phone, ShoppingBag, StickyNote } from "lucide-react";
+import { Download, MapPin, Package, Phone, ShoppingBag, StickyNote } from "lucide-react";
 import { OrderStatusSelect } from "@/components/order-status-select";
 import { getMyStore, getStoreOrders } from "@/lib/data";
 import { getDictionary } from "@/lib/dictionary";
@@ -27,6 +27,16 @@ export default async function OrdersPage() {
             {t.orders.title}
           </h1>
           <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink/60">{t.orders.subtitle}</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <a
+            href="/api/dashboard/orders/export"
+            download
+            className="btn btn-soft min-h-11 shrink-0 px-3.5 text-sm"
+          >
+            <Download className="size-4" aria-hidden="true" />
+            {t.orders.exportCsv}
+          </a>
         </div>
       </header>
 
