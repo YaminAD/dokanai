@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { ProductForm } from "@/components/product-form";
+import { getAiUsage } from "@/lib/ai/usage";
 import { getAuthUser } from "@/lib/auth";
 import { getMyStore, getProductForEdit } from "@/lib/data";
 import { getDictionary } from "@/lib/dictionary";
@@ -27,6 +28,7 @@ export default async function EditProductPage({
 
   const locale = await getLocale();
   const t = getDictionary(locale);
+  const aiUsage = await getAiUsage();
 
   return (
     <div className="space-y-5 sm:space-y-6">
@@ -47,7 +49,7 @@ export default async function EditProductPage({
         </p>
       </header>
 
-      <ProductForm key={product.id} locale={locale} userId={user.id} product={product} />
+      <ProductForm key={product.id} locale={locale} userId={user.id} product={product} aiUsage={aiUsage} />
     </div>
   );
 }
